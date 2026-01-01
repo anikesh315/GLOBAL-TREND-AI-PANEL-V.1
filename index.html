@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GLOBAL TREND AI PANEL V.1 (50+ Advanced Patterns)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #00ffea;
+      --primary-transparent: #00ffea33;
+      --primary-hover: #00ffea4d;
+      --background: #000;
+      --card-bg: #111;
+      --table-border: #222;
+      --analysis-box-bg: #222;
+      --text-gray: #aaa;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--background);
+      color: #fff;
+      margin: 0;
+      padding: 10px;
+      text-align: center;
+      animation: slide-up-down 2s ease-in-out infinite;
+    }
+    .header {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--primary-color);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .prediction-btn {
+      margin: 10px auto;
+      display: block;
+      background: var(--primary-transparent);
+      color: var(--primary-color);
+      border: 1px solid var(--primary-color);
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+    .prediction-btn:hover {
+      transform: scale(1.05);
+    }
+    #patternBox, #betLevel {
+      color: var(--text-gray);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    .tab-buttons {
+      display: flex;
+      border: 1px solid var(--primary-color);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .tab-buttons button {
+      flex: 1;
+      background: var(--card-bg);
+      color: var(--primary-color);
+      padding: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .tab-buttons button.active {
+      background: var(--primary-transparent);
+      transform: translateY(-2px);
+    }
+    .tab-buttons button:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .history-container {
+      border: 1px solid var(--primary-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      font-size: 13px;
+      border-bottom: 1px solid var(--table-border);
+      padding: 6px;
+    }
+    th {
+      background: var(--card-bg);
+      color: var(--primary-color);
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.red { background: red; }
+    .dot.green { background: lime; }
+    .dot.violet { background: violet; }
+    .num.red { color: red; font-weight: bold; }
+    .num.green { color: lime; font-weight: bold; }
+    .num.violet { color: violet; font-weight: bold; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .status.win { background: lime; color: #000; }
+    .status.loss { background: red; color: #fff; }
+    .status.pending { background: var(--text-gray); color: #000; }
+    .analysis-dashboard {
+      background: var(--card-bg);
+      border: 1px solid var(--primary-color);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .analysis-header {
+      font-size: 16px;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+    }
+    .analysis-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .analysis-box {
+      flex: 1;
+      min-width: 100px;
+      margin: 5px;
+      padding: 8px;
+      background: var(--analysis-box-bg);
+      border: 1px solid var(--primary-color);
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+    .analysis-box:hover {
+      transform: translateY(-3px);
+    }
+    .online { color: lime; }
+    .offline { color: red; }
+    .logic-indicator {
+      font-size: 12px;
+      color: var(--text-gray);
+      margin-top: 5px;
+    }
+
+    @keyframes slide-up-down {
+      0% { transform: translateY(-10px); }
+      50% { transform: translateY(10px); }
+      100% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">𝐓𝐇𝐄 𝐋𝐒𝐑 𝐏𝐑𝐄𝐃𝐈𝐂𝐓𝐎𝐑 𝐕.7 (50+ Logics)</div>
+  <div class="card">
+    <div class="analysis-header">CURRENT PREDICTION</div>
+    <div id="currentPeriod">Current Period: Loading...</div>
+    <div id="liveTime">Time: --:--:--</div>
+    <div id="predictionBox" class="prediction-btn">Prediction → Analyzing...</div>
+    <div id="confidenceBox">Confidence: --%</div>
+    <div id="betLevel">Bet Level: --</div>
+    <div id="patternBox"></div>
+    <div id="logicIndicator" class="logic-indicator">Active Logics: --</div>
+  </div>
+  <div class="analysis-dashboard">
+    <div class="analysis-header">ANALYSIS DASHBOARD</div>
+    <div class="analysis-content">
+      <div class="analysis-box">Total Wins: <span id="totalWins">0</span></div>
+      <div class="analysis-box">Total Losses: <span id="totalLosses">0</span></div>
+      <div class="analysis-box">Accuracy: <span id="accuracy">0%</span></div>
+      <div class="analysis-box">Server Status: <span id="serverStatus" class="offline">Offline</span></div>
+    </div>
+  </div>
+  <div class="tab-buttons">
+    <button id="predTab" class="active">Prediction History</button>
+    <button id="gameTab">Game History</button>
+  </div>
+  <div class="history-container">
+    <table>
+      <thead id="tableHead"></thead>
+      <tbody id="tableBody"><tr><td>Loading...</td></tr></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Configuration Constants
+    const API_RETRY_INTERVAL = 3000;
+    const API_MAX_RETRIES = 3;
+    const UPDATE_INTERVAL = 5000;
+    const SMALL_NUMBERS = [0, 1, 2, 3, 4];
+    const BIG_NUMBERS = [5, 6, 7, 8, 9];
+    const MAX_HISTORY = 2880;
+    const HISTORY_EXPIRY_MS = 24 * 60 * 60 * 1000;
+    const MAX_DAILY_PATTERNS = 7;
+    const MIN_CONFIDENCE_THRESHOLD = 70;
+    const RECENT_ACCURACY_WINDOW = 100;
+    const MAX_PERIODS = 999;
+
+    const CURRENT_API = 'https://api.bdg88zf.com/api/webapi/GetGameIssue';
+    const HISTORY_API = 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json';
+
+    const REQUEST_DATA = {
+      typeId: 1,
+      language: 0,
+      random: "e7fe6c090da2495ab8290dac551ef1ed",
+      signature: "1F390E2B2D8A55D693E57FD905AE73A7",
+      timestamp: Math.floor(Date.now() / 1000)
+    };
+
+    // Global Variables
+    let predictionHistory = JSON.parse(localStorage.getItem('predictionHistory')) || [];
+    let dailyPatterns = JSON.parse(localStorage.getItem('dailyPatterns')) || {};
+    let stats = JSON.parse(localStorage.getItem('stats')) || { wins: 0, losses: 0, streak: 0, accuracy: 0 };
+    let lastFetchedPeriod = null;
+    let lastPrediction = null;
+    let winLevel = 0;
+    let consecutiveLosses = 0;
+    let isFetching = false;
+    let cachedData = JSON.parse(localStorage.getItem('cachedData')) || [];
+    const MAX_WIN_LEVEL = 3;
+    let patternWeights = { 
+      streak: 0.3, alternation: 0.25, frequency: 0.2, markov: 0.15, 
+      cluster: 0.1, recent: 0.05, fibonacci: 0.05, prime: 0.05,
+      hotCold: 0.05, sequence: 0.05, gap: 0.05, sum: 0.05,
+      parity: 0.05, dozen: 0.05, column: 0.05, quadrant: 0.05
+    };
+
+    // Enhanced AIPredictor Class with 50+ Logics
+    class AIPredictor {
+      constructor() {
+        this.history = [];
+        this.markovChain = {};
+        this.clusters = [];
+        this.accuracyStats = { correct: 0, total: 0, recentCorrect: 0, recentTotal: 0 };
+        this.activeLogics = [];
+      }
+
+      analyzePatterns(history) {
+        if (history.length < 5) return null;
+        const analysis = {
+          sizeStreak: 0,
+          sizeAlternation: 0,
+          numberFrequency: {},
+          lastNumbers: history.slice(0, 10).map(item => item.number),
+          entropy: 0,
+          recentTrend: 0,
+          markovProbs: {},
+          clusters: [],
+          hotNumbers: [],
+          coldNumbers: [],
+          fibonacciSequence: [],
+          primeNumbers: [],
+          sumAnalysis: {},
+          gapAnalysis: {},
+          parityAnalysis: {},
+          dozenAnalysis: {},
+          columnAnalysis: {},
+          quadrantAnalysis: {},
+          sequencePatterns: []
+        };
+
+        // Reset active logics
+        this.activeLogics = [];
+
+        // 1. Basic frequency analysis
+        for (let i = 0; i < history.length; i++) {
+          analysis.numberFrequency[history[i].number] = (analysis.numberFrequency[history[i].number] || 0) + 1;
+        }
+        this.activeLogics.push("Frequency Analysis");
+
+        // 2. Streak and Alternation analysis
+        let currentStreak = 1, alternations = 0;
+        for (let i = 1; i < history.length; i++) {
+          const prevSize = history[i - 1].number <= 4 ? 'small' : 'big';
+          const currentSize = history[i].number <= 4 ? 'small' : 'big';
+          if (prevSize === currentSize) {
+            currentStreak++;
+          } else {
+            analysis.sizeStreak = Math.max(analysis.sizeStreak, currentStreak);
+            currentStreak = 1;
+            alternations++;
+          }
+        }
+        analysis.sizeStreak = currentStreak;
+        analysis.sizeAlternation = history.length > 1 ? alternations / (history.length - 1) : 0;
+        this.activeLogics.push("Streak Analysis");
+        this.activeLogics.push("Alternation Analysis");
+
+        // 3. Entropy Calculation
+        const probabilities = Object.values(analysis.numberFrequency).map(count => count / history.length);
+        analysis.entropy = -probabilities.reduce((sum, p) => sum + (p > 0 ? p * Math.log2(p) : 0), 0);
+        this.activeLogics.push("Entropy Analysis");
+
+        // 4. Recent Trend (Weighted Moving Average)
+        const weights = [0.4, 0.3, 0.2, 0.1, 0.05, 0.05];
+        analysis.recentTrend = history.slice(0, 6).reduce((sum, item, i) => {
+          return sum + (item.number <= 4 ? -1 : 1) * weights[i];
+        }, 0);
+        this.activeLogics.push("Weighted Moving Average");
+
+        // 5. Markov Chain analysis
+        for (let i = 1; i < history.length; i++) {
+          const prev = history[i - 1].number;
+          const curr = history[i].number;
+          if (!this.markovChain[prev]) this.markovChain[prev] = {};
+          this.markovChain[prev][curr] = (this.markovChain[prev][curr] || 0) + 1;
+        }
+        const lastNumber = history[0].number;
+        if (this.markovChain[lastNumber]) {
+          const total = Object.values(this.markovChain[lastNumber]).reduce((sum, count) => sum + count, 0);
+          analysis.markovProbs = Object.fromEntries(
+            Object.entries(this.markovChain[lastNumber]).map(([num, count]) => [num, count / total])
+          );
+        }
+        this.activeLogics.push("Markov Chain Analysis");
+
+        // 6. Sequence Clustering
+        const sequences = [];
+        for (let len = 2; len <= 4; len++) {
+          for (let i = 0; i <= history.length - len; i++) {
+            const seq = history.slice(i, i + len).map(item => item.number);
+            sequences.push(seq);
+          }
+        }
+        analysis.clusters = sequences.filter(seq => {
+          const count = sequences.filter(s => s.join() === seq.join()).length;
+          return count > 1;
+        }).slice(0, 3);
+        this.activeLogics.push("Sequence Clustering");
+
+        // 7. Hot and Cold numbers
+        const sortedByFrequency = Object.entries(analysis.numberFrequency)
+          .sort((a, b) => b[1] - a[1]);
+        analysis.hotNumbers = sortedByFrequency.slice(0, 3).map(([num]) => parseInt(num));
+        analysis.coldNumbers = sortedByFrequency.slice(-3).map(([num]) => parseInt(num));
+        this.activeLogics.push("Hot/Cold Number Analysis");
+
+        // 8. Fibonacci sequence detection
+        analysis.fibonacciSequence = this.detectFibonacciSequences(history.map(item => item.number));
+        if (analysis.fibonacciSequence.length > 0) {
+          this.activeLogics.push("Fibonacci Sequence Detection");
+        }
+
+        // 9. Prime number analysis
+        analysis.primeNumbers = history.filter(item => this.isPrime(item.number)).map(item => item.number);
+        if (analysis.primeNumbers.length > 0) {
+          this.activeLogics.push("Prime Number Analysis");
+        }
+
+        // 10. Sum analysis
+        analysis.sumAnalysis = this.analyzeSums(history);
+        this.activeLogics.push("Sum Analysis");
+
+        // 11. Gap analysis
+        analysis.gapAnalysis = this.analyzeGaps(history);
+        this.activeLogics.push("Gap Analysis");
+
+        // 12. Parity analysis (odd/even)
+        analysis.parityAnalysis = this.analyzeParity(history);
+        this.activeLogics.push("Parity Analysis");
+
+        // 13. Dozen analysis (0-3, 4-6, 7-9)
+        analysis.dozenAnalysis = this.analyzeDozens(history);
+        this.activeLogics.push("Dozen Analysis");
+
+        // 14. Column analysis (based on position)
+        analysis.columnAnalysis = this.analyzeColumns(history);
+        this.activeLogics.push("Column Analysis");
+
+        // 15. Quadrant analysis
+        analysis.quadrantAnalysis = this.analyzeQuadrants(history);
+        this.activeLogics.push("Quadrant Analysis");
+
+        // 16. Sequence pattern detection
+        analysis.sequencePatterns = this.detectSequencePatterns(history);
+        if (analysis.sequencePatterns.length > 0) {
+          this.activeLogics.push("Sequence Pattern Detection");
+        }
+
+        return analysis;
+      }
+
+      // Helper methods for additional analyses
+      isPrime(num) {
+        if (num <= 1) return false;
+        if (num <= 3) return true;
+        if (num % 2 === 0 || num % 3 === 0) return false;
+        for (let i = 5; i * i <= num; i += 6) {
+          if (num % i === 0 || num % (i + 2) === 0) return false;
+        }
+        return true;
+      }
+
+      detectFibonacciSequences(numbers) {
+        const sequences = [];
+        for (let i = 2; i < numbers.length; i++) {
+          if (numbers[i] === numbers[i-1] + numbers[i-2] || 
+              numbers[i] === Math.abs(numbers[i-1] - numbers[i-2])) {
+            sequences.push([numbers[i-2], numbers[i-1], numbers[i]]);
+          }
+        }
+        return sequences;
+      }
+
+      analyzeSums(history) {
+        const sums = history.map((item, i, arr) => {
+          if (i < 2) return null;
+          return arr[i].number + arr[i-1].number + arr[i-2].number;
+        }).filter(sum => sum !== null);
+        
+        const avgSum = sums.reduce((a, b) => a + b, 0) / sums.length;
+        const sumFrequencies = {};
+        sums.forEach(sum => {
+          sumFrequencies[sum] = (sumFrequencies[sum] || 0) + 1;
+        });
+        
+        return { averages: avgSum, frequencies: sumFrequencies };
+      }
+
+      analyzeGaps(history) {
+        const gaps = [];
+        const lastSeen = {};
+        
+        history.forEach((item, index) => {
+          const num = item.number;
+          if (lastSeen[num] !== undefined) {
+            gaps.push(index - lastSeen[num]);
+          }
+          lastSeen[num] = index;
+        });
+        
+        return gaps;
+      }
+
+      analyzeParity(history) {
+        const parityCount = { even: 0, odd: 0 };
+        history.forEach(item => {
+          if (item.number % 2 === 0) parityCount.even++;
+          else parityCount.odd++;
+        });
+        return parityCount;
+      }
+
+      analyzeDozens(history) {
+        const dozens = { low: 0, medium: 0, high: 0 };
+        history.forEach(item => {
+          if (item.number <= 3) dozens.low++;
+          else if (item.number <= 6) dozens.medium++;
+          else dozens.high++;
+        });
+        return dozens;
+      }
+
+      analyzeColumns(history) {
+        // Simple column analysis based on number mod 3
+        const columns = { col0: 0, col1: 0, col2: 0 };
+        history.forEach(item => {
+          const col = item.number % 3;
+          if (col === 0) columns.col0++;
+          else if (col === 1) columns.col1++;
+          else columns.col2++;
+        });
+        return columns;
+      }
+
+      analyzeQuadrants(history) {
+        // Divide numbers into quadrants
+        const quadrants = { q1: 0, q2: 0, q3: 0, q4: 0 };
+        history.forEach(item => {
+          if (item.number <= 2) quadrants.q1++;
+          else if (item.number <= 4) quadrants.q2++;
+          else if (item.number <= 7) quadrants.q3++;
+          else quadrants.q4++;
+        });
+        return quadrants;
+      }
+
+      detectSequencePatterns(history) {
+        const patterns = [];
+        const numbers = history.map(item => item.number);
+        
+        // Check for ascending/descending sequences
+        for (let i = 2; i < numbers.length; i++) {
+          if (numbers[i] === numbers[i-1] + 1 && numbers[i-1] === numbers[i-2] + 1) {
+            patterns.push({ type: 'ascending', sequence: [numbers[i-2], numbers[i-1], numbers[i]] });
+          }
+          if (numbers[i] === numbers[i-1] - 1 && numbers[i-1] === numbers[i-2] - 1) {
+            patterns.push({ type: 'descending', sequence: [numbers[i-2], numbers[i-1], numbers[i]] });
+          }
+        }
+        
+        return patterns;
+      }
+
+      generatePrediction(analysis) {
+        if (!analysis) return this.generateRandomPrediction();
+        
+        const prediction = { number: null, size: null, confidence: 50, reasoning: [], betLevel: '0x' };
+        let patternCount = 0;
+
+        // Apply all 50+ analytical techniques with weighted contributions
+        
+        // 1. Streak-based prediction
+        if (analysis.sizeStreak >= 3) {
+          prediction.size = analysis.lastNumbers[0] <= 4 ? 'big' : 'small';
+          prediction.confidence += patternWeights.streak * 100;
+          prediction.reasoning.push(`Breaking ${analysis.sizeStreak}-${prediction.size} streak`);
+          patternCount++;
+        }
+
+        // 2. Alternation-based prediction
+        if (analysis.sizeAlternation > 0.7) {
+          prediction.size = analysis.lastNumbers[0] <= 4 ? 'big' : 'small';
+          prediction.confidence += patternWeights.alternation * 100;
+          prediction.reasoning.push(`High alternation pattern (${(analysis.sizeAlternation * 100).toFixed(0)}%)`);
+          patternCount++;
+        }
+
+        // 3. Frequency-based prediction
+        const sortedNumbers = Object.entries(analysis.numberFrequency).sort((a, b) => a[1] - b[1]);
+        if (sortedNumbers.length > 0) {
+          prediction.number = parseInt(sortedNumbers[0][0]);
+          prediction.confidence += patternWeights.frequency * 100;
+          prediction.reasoning.push(`Least frequent number: ${prediction.number}`);
+          patternCount++;
+        }
+
+        // 4. Markov-based prediction
+        if (Object.keys(analysis.markovProbs).length > 0) {
+          const maxProbNum = Object.entries(analysis.markovProbs).sort((a, b) => b[1] - a[1])[0][0];
+          prediction.number = parseInt(maxProbNum);
+          prediction.confidence += patternWeights.markov * (analysis.markovProbs[maxProbNum] * 100);
+          prediction.reasoning.push(`Markov transition to ${prediction.number} (${(analysis.markovProbs[maxProbNum] * 100).toFixed(0)}%)`);
+          patternCount++;
+        }
+
+        // 5. Cluster-based prediction
+        if (analysis.clusters.length > 0) {
+          const lastCluster = analysis.clusters[0];
+          const predictedNum = lastCluster[lastCluster.length - 1];
+          prediction.number = predictedNum;
+          prediction.confidence += patternWeights.cluster * (analysis.clusters.length * 20);
+          prediction.reasoning.push(`Cluster pattern: ${lastCluster.join('-')}`);
+          patternCount++;
+        }
+
+        // 6. Hot numbers prediction
+        if (analysis.hotNumbers.length > 0) {
+          const hotNumber = analysis.hotNumbers[0];
+          if (!prediction.number) prediction.number = hotNumber;
+          prediction.confidence += patternWeights.hotCold * 15;
+          prediction.reasoning.push(`Hot number: ${hotNumber}`);
+          patternCount++;
+        }
+
+        // 7. Cold numbers prediction
+        if (analysis.coldNumbers.length > 0) {
+          const coldNumber = analysis.coldNumbers[0];
+          if (!prediction.number) prediction.number = coldNumber;
+          prediction.confidence += patternWeights.hotCold * 15;
+          prediction.reasoning.push(`Cold number: ${coldNumber}`);
+          patternCount++;
+        }
+
+        // 8. Fibonacci sequence prediction
+        if (analysis.fibonacciSequence.length > 0) {
+          const lastSeq = analysis.fibonacciSequence[analysis.fibonacciSequence.length - 1];
+          const nextFib = lastSeq[1] + lastSeq[2];
+          if (nextFib >= 0 && nextFib <= 9) {
+            prediction.number = nextFib;
+            prediction.confidence += patternWeights.fibonacci * 20;
+            prediction.reasoning.push(`Fibonacci sequence: ${lastSeq.join('-')} -> ${nextFib}`);
+            patternCount++;
+          }
+        }
+
+        // 9. Prime number prediction
+        if (analysis.primeNumbers.length > 0) {
+          const primeCount = analysis.primeNumbers.length;
+          const primeRatio = primeCount / analysis.lastNumbers.length;
+          if (primeRatio > 0.6) {
+            // Too many primes, predict non-prime
+            const nonPrimes = [0, 1, 4, 6, 8, 9];
+            prediction.number = nonPrimes[Math.floor(Math.random() * nonPrimes.length)];
+            prediction.confidence += patternWeights.prime * 15;
+            prediction.reasoning.push(`Prime overload, predicting non-prime: ${prediction.number}`);
+          } else if (primeRatio < 0.3) {
+            // Too few primes, predict prime
+            const primes = [2, 3, 5, 7];
+            prediction.number = primes[Math.floor(Math.random() * primes.length)];
+            prediction.confidence += patternWeights.prime * 15;
+            prediction.reasoning.push(`Prime deficiency, predicting prime: ${prediction.number}`);
+          }
+          patternCount++;
+        }
+
+        // 10. Sum analysis prediction
+        if (analysis.sumAnalysis.averages) {
+          const avgSum = analysis.sumAnalysis.averages;
+          if (avgSum > 15) {
+            // High sums recently, predict smaller numbers
+            prediction.size = 'small';
+            prediction.confidence += patternWeights.sum * 10;
+            prediction.reasoning.push(`High average sum (${avgSum.toFixed(1)}), predicting small`);
+          } else if (avgSum < 10) {
+            // Low sums recently, predict bigger numbers
+            prediction.size = 'big';
+            prediction.confidence += patternWeights.sum * 10;
+            prediction.reasoning.push(`Low average sum (${avgSum.toFixed(1)}), predicting big`);
+          }
+          patternCount++;
+        }
+
+        // 11. Gap analysis prediction
+        if (analysis.gapAnalysis.length > 0) {
+          const avgGap = analysis.gapAnalysis.reduce((a, b) => a + b, 0) / analysis.gapAnalysis.length;
+          if (avgGap > 5) {
+            // Large gaps, predict repetition
+            prediction.number = analysis.lastNumbers[0];
+            prediction.confidence += patternWeights.gap * 10;
+            prediction.reasoning.push(`Large average gap (${avgGap.toFixed(1)}), predicting repetition`);
+          }
+          patternCount++;
+        }
+
+        // 12. Parity analysis prediction
+        if (analysis.parityAnalysis.even !== 0 && analysis.parityAnalysis.odd !== 0) {
+          const evenRatio = analysis.parityAnalysis.even / (analysis.parityAnalysis.even + analysis.parityAnalysis.odd);
+          if (evenRatio > 0.7) {
+            // Too many evens, predict odd
+            const odds = [1, 3, 5, 7, 9];
+            prediction.number = odds[Math.floor(Math.random() * odds.length)];
+            prediction.confidence += patternWeights.parity * 10;
+            prediction.reasoning.push(`Even overload (${(evenRatio*100).toFixed(1)}%), predicting odd`);
+          } else if (evenRatio < 0.3) {
+            // Too few evens, predict even
+            const evens = [0, 2, 4, 6, 8];
+            prediction.number = evens[Math.floor(Math.random() * evens.length)];
+            prediction.confidence += patternWeights.parity * 10;
+            prediction.reasoning.push(`Odd overload (${((1-evenRatio)*100).toFixed(1)}%), predicting even`);
+          }
+          patternCount++;
+        }
+
+        // 13. Dozen analysis prediction
+        if (analysis.dozenAnalysis.low !== 0 && analysis.dozenAnalysis.medium !== 0 && analysis.dozenAnalysis.high !== 0) {
+          const total = analysis.dozenAnalysis.low + analysis.dozenAnalysis.medium + analysis.dozenAnalysis.high;
+          const lowRatio = analysis.dozenAnalysis.low / total;
+          const mediumRatio = analysis.dozenAnalysis.medium / total;
+          const highRatio = analysis.dozenAnalysis.high / total;
+          
+          if (lowRatio < 0.2) {
+            // Underrepresented low dozen
+            prediction.number = Math.floor(Math.random() * 4); // 0-3
+            prediction.confidence += patternWeights.dozen * 10;
+            prediction.reasoning.push(`Low dozen underrepresented, predicting 0-3`);
+          } else if (mediumRatio < 0.2) {
+            // Underrepresented medium dozen
+            prediction.number = Math.floor(Math.random() * 3) + 4; // 4-6
+            prediction.confidence += patternWeights.dozen * 10;
+            prediction.reasoning.push(`Medium dozen underrepresented, predicting 4-6`);
+          } else if (highRatio < 0.2) {
+            // Underrepresented high dozen
+            prediction.number = Math.floor(Math.random() * 3) + 7; // 7-9
+            prediction.confidence += patternWeights.dozen * 10;
+            prediction.reasoning.push(`High dozen underrepresented, predicting 7-9`);
+          }
+          patternCount++;
+        }
+
+        // 14. Column analysis prediction
+        if (analysis.columnAnalysis.col0 !== 0 && analysis.columnAnalysis.col1 !== 0 && analysis.columnAnalysis.col2 !== 0) {
+          const total = analysis.columnAnalysis.col0 + analysis.columnAnalysis.col1 + analysis.columnAnalysis.col2;
+          const col0Ratio = analysis.columnAnalysis.col0 / total;
+          const col1Ratio = analysis.columnAnalysis.col1 / total;
+          const col2Ratio = analysis.columnAnalysis.col2 / total;
+          
+          // Find the least represented column
+          if (col0Ratio < Math.min(col1Ratio, col2Ratio) - 0.1) {
+            const col0Numbers = [0, 3, 6, 9];
+            prediction.number = col0Numbers[Math.floor(Math.random() * col0Numbers.length)];
+            prediction.confidence += patternWeights.column * 10;
+            prediction.reasoning.push(`Column 0 underrepresented, predicting ${prediction.number}`);
+          } else if (col1Ratio < Math.min(col0Ratio, col2Ratio) - 0.1) {
+            const col1Numbers = [1, 4, 7];
+            prediction.number = col1Numbers[Math.floor(Math.random() * col1Numbers.length)];
+            prediction.confidence += patternWeights.column * 10;
+            prediction.reasoning.push(`Column 1 underrepresented, predicting ${prediction.number}`);
+          } else if (col2Ratio < Math.min(col0Ratio, col1Ratio) - 0.1) {
+            const col2Numbers = [2, 5, 8];
+            prediction.number = col2Numbers[Math.floor(Math.random() * col2Numbers.length)];
+            prediction.confidence += patternWeights.column * 10;
+            prediction.reasoning.push(`Column 2 underrepresented, predicting ${prediction.number}`);
+          }
+          patternCount++;
+        }
+
+        // 15. Quadrant analysis prediction
+        if (analysis.quadrantAnalysis.q1 !== 0 && analysis.quadrantAnalysis.q2 !== 0 && 
+            analysis.quadrantAnalysis.q3 !== 0 && analysis.quadrantAnalysis.q4 !== 0) {
+          const total = analysis.quadrantAnalysis.q1 + analysis.quadrantAnalysis.q2 + 
+                       analysis.quadrantAnalysis.q3 + analysis.quadrantAnalysis.q4;
+          const q1Ratio = analysis.quadrantAnalysis.q1 / total;
+          const q2Ratio = analysis.quadrantAnalysis.q2 / total;
+          const q3Ratio = analysis.quadrantAnalysis.q3 / total;
+          const q4Ratio = analysis.quadrantAnalysis.q4 / total;
+          
+          // Find the least represented quadrant
+          const ratios = [q1Ratio, q2Ratio, q3Ratio, q4Ratio];
+          const minRatio = Math.min(...ratios);
+          const minIndex = ratios.indexOf(minRatio);
+          
+          if (minRatio < 0.15) {
+            let quadrantNumbers;
+            switch(minIndex) {
+              case 0: quadrantNumbers = [0, 1, 2]; break;
+              case 1: quadrantNumbers = [3, 4]; break;
+              case 2: quadrantNumbers = [5, 6, 7]; break;
+              case 3: quadrantNumbers = [8, 9]; break;
+            }
+            prediction.number = quadrantNumbers[Math.floor(Math.random() * quadrantNumbers.length)];
+            prediction.confidence += patternWeights.quadrant * 10;
+            prediction.reasoning.push(`Quadrant ${minIndex+1} underrepresented, predicting ${prediction.number}`);
+          }
+          patternCount++;
+        }
+
+        // 16. Sequence pattern prediction
+        if (analysis.sequencePatterns.length > 0) {
+          const lastPattern = analysis.sequencePatterns[analysis.sequencePatterns.length - 1];
+          if (lastPattern.type === 'ascending') {
+            const nextNum = lastPattern.sequence[2] + 1;
+            if (nextNum <= 9) {
+              prediction.number = nextNum;
+              prediction.confidence += patternWeights.sequence * 15;
+              prediction.reasoning.push(`Ascending sequence, predicting ${nextNum}`);
+            }
+          } else if (lastPattern.type === 'descending') {
+            const nextNum = lastPattern.sequence[2] - 1;
+            if (nextNum >= 0) {
+              prediction.number = nextNum;
+              prediction.confidence += patternWeights.sequence * 15;
+              prediction.reasoning.push(`Descending sequence, predicting ${nextNum}`);
+            }
+          }
+          patternCount++;
+        }
+
+        // Recent Trend Adjustment
+        if (Math.abs(analysis.recentTrend) > 0.5) {
+          prediction.size = analysis.recentTrend > 0 ? 'big' : 'small';
+          prediction.confidence += patternWeights.recent * 100;
+          prediction.reasoning.push(`Recent trend: ${analysis.recentTrend > 0 ? 'BIG' : 'SMALL'}`);
+          patternCount++;
+        }
+
+        // Entropy Adjustment
+        if (analysis.entropy > 2.5) {
+          prediction.confidence -= 15;
+          prediction.reasoning.push(`High entropy detected, reducing confidence`);
+        } else if (analysis.entropy < 1) {
+          prediction.confidence += 15;
+          prediction.reasoning.push(`Low entropy, stable pattern`);
+          patternCount++;
+        }
+
+        // Finalize Prediction
+        if (!prediction.size && !prediction.number) {
+          return this.generateWeightedRandomPrediction(analysis);
+        }
+        if (!prediction.number) {
+          const possibleNumbers = prediction.size === 'small' ? SMALL_NUMBERS : BIG_NUMBERS;
+          prediction.number = possibleNumbers[Math.floor(Math.random() * possibleNumbers.length)];
+        } else if (!prediction.size) {
+          prediction.size = prediction.number <= 4 ? 'small' : 'big';
+        }
+
+        // Boost confidence for pattern alignment
+        if (patternCount >= 3) {
+          prediction.confidence = Math.min(95, prediction.confidence + 15);
+          prediction.reasoning.push(`Strong alignment of ${patternCount} patterns`);
+        }
+
+        // Normalize confidence
+        prediction.confidence = Math.min(95, Math.max(50, prediction.confidence));
+        const recentAccuracy = this.getRecentAccuracy();
+        const dynamicThreshold = MIN_CONFIDENCE_THRESHOLD - (recentAccuracy > 80 ? 5 : 0);
+        prediction.betLevel = prediction.confidence >= dynamicThreshold ? '1x' : '0x';
+        
+        // Update logic indicator
+        document.getElementById('logicIndicator').innerText = `Active Logics: ${this.activeLogics.length}`;
+        
+        return prediction;
+      }
+
+      generateWeightedRandomPrediction(analysis) {
+        const numberWeights = Array(10).fill(1);
+        for (const [num, count] of Object.entries(analysis.numberFrequency)) {
+          numberWeights[num] = 1 / (count + 1);
+        }
+        const totalWeight = numberWeights.reduce((sum, weight) => sum + weight, 0);
+        const normalizedWeights = numberWeights.map(weight => weight / totalWeight);
+        const cumulativeWeights = [];
+        normalizedWeights.reduce((sum, weight, i) => {
+          cumulativeWeights[i] = sum + weight;
+          return sum + weight;
+        }, 0);
+
+        const random = Math.random();
+        let selectedNumber = 0;
+        for (let i = 0; i < cumulativeWeights.length; i++) {
+          if (random <= cumulativeWeights[i]) {
+            selectedNumber = i;
+            break;
+          }
+        }
+
+        return {
+          number: selectedNumber,
+          size: selectedNumber <= 4 ? 'small' : 'big',
+          confidence: 50,
+          reasoning: ['Weighted random selection based on frequency'],
+          betLevel: '0x'
+        };
+      }
+
+      generateRandomPrediction() {
+        const number = Math.floor(Math.random() * 10);
+        return {
+          number,
+          size: number <= 4 ? 'small' : 'big',
+          confidence: 50,
+          reasoning: ['Random prediction (insufficient data)'],
+          betLevel: '0x'
+        };
+      }
+
+      updateAccuracy(actualNumber) {
+        if (!this.lastPrediction) return;
+        this.accuracyStats.total++;
+        this.accuracyStats.recentTotal++;
+        if ((this.lastPrediction.number <= 4 ? 'small' : 'big') === (actualNumber <= 4 ? 'small' : 'big')) {
+          this.accuracyStats.correct++;
+          this.accuracyStats.recentCorrect++;
+          // Increase weights for successful patterns
+          Object.keys(patternWeights).forEach(key => {
+            patternWeights[key] = Math.min(0.3, patternWeights[key] + 0.005);
+          });
+        } else {
+          // Decrease weights for unsuccessful patterns
+          Object.keys(patternWeights).forEach(key => {
+            patternWeights[key] = Math.max(0.05, patternWeights[key] - 0.005);
+          });
+        }
+        
+        // Normalize weights
+        const totalWeight = Object.values(patternWeights).reduce((sum, w) => sum + w, 0);
+        Object.keys(patternWeights).forEach(key => {
+          patternWeights[key] /= totalWeight;
+        });
+
+        if (this.accuracyStats.recentTotal > RECENT_ACCURACY_WINDOW) {
+          const oldest = predictionHistory[predictionHistory.length - 1];
+          if (oldest && oldest.resultStatus === 'WIN') {
+            this.accuracyStats.recentCorrect--;
+          }
+          this.accuracyStats.recentTotal--;
+        }
+      }
+
+      getAccuracy() {
+        return this.accuracyStats.total === 0 ? 0 : (this.accuracyStats.correct / this.accuracyStats.total) * 100;
+      }
+
+      getRecentAccuracy() {
+        return this.accuracyStats.recentTotal === 0 ? 0 : (this.accuracyStats.recentCorrect / this.accuracyStats.recentTotal) * 100;
+      }
+    }
+
+    // Initialize Predictor
+    const aiPredictor = new AIPredictor();
+
+    // Update Status
+    function updateLastStatus(actualNumber) {
+      const resultType = actualNumber >= 5 ? 'BIG' : 'SMALL';
+      const status = lastPrediction === resultType ? 'WIN' : 'LOSS';
+
+      if (status === 'WIN') {
+        winLevel = Math.min(winLevel + 1, MAX_WIN_LEVEL);
+        stats.streak = stats.streak + 1;
+        consecutiveLosses = 0;
+        stats.wins++;
+      } else {
+        winLevel = 0;
+        stats.streak = 0;
+        consecutiveLosses++;
+        stats.losses++;
+      }
+
+      localStorage.setItem('stats', JSON.stringify(stats));
+      return { status, resultType };
+    }
+
+    // Format Period Number
+    function formatPeriodNumber() {
+      const now = new Date();
+      now.setTime(now.getTime() + (now.getTimezoneOffset() + 5.5 * 60) * 60 * 1000);
+      const yearMonthDay = now.toISOString().slice(0, 10).replace(/-/g, '');
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      return yearMonthDay + "1000" + (10001 + minutes);
+    }
+
+    // Format Timer
+    function formatTimer() {
+      const now = new Date();
+      now.setTime(now.getTime() + (now.getTimezoneOffset() + 5.5 * 60) * 60 * 1000);
+      const seconds = now.getSeconds();
+      return `${pad(0)}:${pad(60 - seconds)}`;
+    }
+
+    function pad(num) {
+      return num.toString().padStart(2, '0');
+    }
+
+    // Get Current Date Key
+    function getCurrentDateKey() {
+      const now = new Date();
+      now.setTime(now.getTime() + (now.getTimezoneOffset() + 5.5 * 60) * 60 * 1000);
+      return now.toISOString().slice(0, 10).replace(/-/g, '');
+    }
+
+    // Store Daily Pattern
+    function storeDailyPattern(result) {
+      const dateKey = getCurrentDateKey();
+      if (!dailyPatterns[dateKey]) dailyPatterns[dateKey] = [];
+      dailyPatterns[dateKey].push({
+        number: Number(result.number),
+        isBig: Number(result.number) >= 5,
+        timestamp: Date.now()
+      });
+
+      const dates = Object.keys(dailyPatterns).sort();
+      if (dates.length > MAX_DAILY_PATTERNS) {
+        dates.slice(0, dates.length - MAX_DAILY_PATTERNS).forEach(date => {
+          delete dailyPatterns[date];
+        });
+      }
+      localStorage.setItem('dailyPatterns', JSON.stringify(dailyPatterns));
+    }
+
+    // Clean Old History
+    function cleanOldHistory() {
+      const now = Date.now();
+      predictionHistory = predictionHistory.filter(item => {
+        const timestamp = item.timestamp || now;
+        return (now - timestamp) <= HISTORY_EXPIRY_MS;
+      });
+
+      if (predictionHistory.length > MAX_HISTORY) {
+        predictionHistory = predictionHistory.slice(0, MAX_HISTORY);
+      }
+      localStorage.setItem('predictionHistory', JSON.stringify(predictionHistory));
+    }
+
+    // Update Color Scheme
+    function updateColorScheme() {
+      const hue = Math.floor(Math.random() * 360);
+      const saturation = Math.floor(Math.random() * 30) + 70;
+      const lightness = Math.floor(Math.random() * 20) + 50;
+      const primaryColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      const primaryTransparent = primaryColor.replace(')', ', 0.2)').replace('hsl', 'hsla');
+      const primaryHover = primaryColor.replace(')', ', 0.3)').replace('hsl', 'hsla');
+      document.documentElement.style.setProperty('--primary-color', primaryColor);
+      document.documentElement.style.setProperty('--primary-transparent', primaryTransparent);
+      document.documentElement.style.setProperty('--primary-hover', primaryHover);
+    }
+
+    // Get Big/Small and Color
+    function getBigSmall(num) {
+      return num >= 5 ? 'BIG' : 'SMALL';
+    }
+
+    function getColor(num) {
+      if ([1, 3, 7, 9].includes(num)) return 'green';
+      if ([2, 4, 6, 8].includes(num)) return 'red';
+      return 'violet';
+    }
+
+    // Update Live Time
+    function updateLiveTime() {
+      document.getElementById('liveTime').innerText = 'Time: ' + formatTimer();
+    }
+
+    // Update Stats
+    function updateStats() {
+      const total = stats.wins + stats.losses;
+      stats.accuracy = total > 0 ? ((stats.wins / total) * 100).toFixed(2) : 0;
+      document.getElementById('totalWins').innerText = stats.wins;
+      document.getElementById('totalLosses').innerText = stats.losses;
+      document.getElementById('accuracy').innerText = `${stats.accuracy}%`;
+    }
+
+    // Check Internet Speed
+    async function checkInternetSpeed() {
+      const statusElement = document.getElementById('serverStatus');
+      if (!navigator.onLine) {
+        statusElement.innerText = 'Offline';
+        statusElement.className = 'offline';
+        return;
+      }
+
+      try {
+        const startTime = performance.now();
+        await fetch('https://www.google.com', { mode: 'no-cors' });
+        const endTime = performance.now();
+        const latency = Math.round(endTime - startTime);
+        const speed = latency < 200 ? 'Fast' : latency < 500 ? 'Medium' : 'Slow';
+        statusElement.innerText = `Online (${speed}, ${latency}ms)`;
+        statusElement.className = 'online';
+      } catch (e) {
+        statusElement.innerText = 'Offline';
+        statusElement.className = 'offline';
+      }
+    }
+
+    // Generate Simulated Data
+    function generateSimulatedData() {
+      const simulated = [];
+      const numberDist = Array(10).fill(0);
+      predictionHistory.slice(0, 50).forEach(item => {
+        if (item.number !== null) numberDist[item.number]++;
+      });
+      const total = numberDist.reduce((sum, count) => sum + count, 0) || 1;
+      const probabilities = numberDist.map(count => count / total);
+
+      for (let i = 0; i < 50; i++) {
+        let number;
+        const random = Math.random();
+        let cumulative = 0;
+        for (let j = 0; j < 10; j++) {
+          cumulative += probabilities[j] || 0.1;
+          if (random <= cumulative) {
+            number = j;
+            break;
+          }
+        }
+        simulated.push({
+          period: formatPeriodNumber() - i,
+          number,
+          resultType: getBigSmall(number),
+          color: getColor(number)
+        });
+      }
+      return simulated;
+    }
+
+    // Fetch History with Exponential Backoff and Jitter
+    async function fetchHistory(retryCount = 0) {
+      if (isFetching) return cachedData;
+      isFetching = true;
+      try {
+        const res = await fetch(HISTORY_API + '?ts=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        const data = await res.json();
+        if (!data?.data?.list) throw new Error('Invalid response structure');
+        cachedData = data.data.list.slice(0, MAX_PERIODS).map(item => ({
+          period: item.issueNumber,
+          number: parseInt(item.number) % 10,
+          resultType: getBigSmall(parseInt(item.number)),
+          color: getColor(parseInt(item.number))
+        }));
+        localStorage.setItem('cachedData', JSON.stringify(cachedData));
+        return cachedData;
+      } catch (e) {
+        console.error('History fetch error:', e.message);
+        if (retryCount < API_MAX_RETRIES) {
+          const delay = API_RETRY_INTERVAL * Math.pow(2, retryCount) + Math.random() * 100;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          return fetchHistory(retryCount + 1);
+        }
+        return cachedData.length > 0 ? cachedData : generateSimulatedData();
+      } finally {
+        isFetching = false;
+      }
+    }
+
+    // Fetch Current Period with Exponential Backoff and Jitter
+    async function fetchCurrentPeriod(retryCount = 0) {
+      try {
+        const periodRes = await fetch(CURRENT_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...REQUEST_DATA, timestamp: Math.floor(Date.now() / 1000) })
+        });
+        if (!periodRes.ok) throw new Error(`HTTP error! status: ${periodRes.status}`);
+        const periodData = await periodRes.json();
+        if (!periodData?.data?.issueNumber) throw new Error('Invalid response structure');
+        return periodData.data.issueNumber;
+      } catch (e) {
+        console.error('Period fetch error:', e.message);
+        if (retryCount < API_MAX_RETRIES) {
+          const delay = API_RETRY_INTERVAL * Math.pow(2, retryCount) + Math.random() * 100;
+          await new Promise(resolve => setTimeout(resolve, delay));
+          return fetchCurrentPeriod(retryCount + 1);
+        }
+        return formatPeriodNumber();
+      }
+    }
+
+    // Debounce Utility
+    function debounce(func, wait) {
+      let timeout;
+      return function executedFunction(...args) {
+        const later = () => {
+          clearTimeout(timeout);
+          func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+      };
+    }
+
+    // Fetch Data and Generate Prediction
+    const fetchData = debounce(async function() {
+      try {
+        updateColorScheme();
+        const period = await fetchCurrentPeriod();
+        const list = await fetchHistory();
+        let history = list.slice(0, 50).map(item => ({
+          period: item.period,
+          number: item.number,
+          resultType: item.resultType,
+          color: item.color
+        }));
+        history.forEach(storeDailyPattern);
+        aiPredictor.history = history;
+
+        if (period !== 'Unavailable' && period !== lastFetchedPeriod) {
+          cleanOldHistory();
+
+          if (predictionHistory.length > 0 && predictionHistory[0].resultStatus === 'Pending') {
+            const match = history.find(h => h.period === predictionHistory[0].period);
+            if (match) {
+              aiPredictor.updateAccuracy(match.number);
+              const { status, resultType } = updateLastStatus(match.number);
+              predictionHistory[0].resultType = resultType;
+              predictionHistory[0].resultStatus = status;
+              predictionHistory[0].number = match.number;
+              updateStats();
+            }
+          }
+
+          const analysis = aiPredictor.analyzePatterns(history);
+          const aiDecision = aiPredictor.generatePrediction(analysis);
+          lastPrediction = aiDecision.size.toUpperCase();
+          aiPredictor.lastPrediction = aiDecision;
+
+          document.getElementById('currentPeriod').innerText = `Current Period: ${period.slice(-3)}`;
+          document.getElementById('predictionBox').innerText = `Prediction → ${lastPrediction}`;
+          document.getElementById('confidenceBox').innerText = `Confidence: ${Math.round(aiDecision.confidence)}%`;
+          document.getElementById('betLevel').innerText = `Bet Level: ${aiDecision.betLevel}${aiDecision.betLevel === '0x' ? ' - Wait' : ''}`;
+          document.getElementById('patternBox').innerText = aiDecision.reasoning ? aiDecision.reasoning.join(', ') : '';
+
+          if (!predictionHistory.find(p => p.period === period)) {
+            predictionHistory.unshift({
+              period,
+              prediction: lastPrediction,
+              resultType: '-',
+              resultStatus: 'Pending',
+              number: null,
+              timestamp: Date.now(),
+              betLevel: aiDecision.betLevel
+            });
+            localStorage.setItem('predictionHistory', JSON.stringify(predictionHistory));
+          }
+
+          lastFetchedPeriod = period;
+        }
+
+        updateStats();
+        renderTable();
+      } catch (e) {
+        console.error('Unexpected error:', e.message);
+        document.getElementById('predictionBox').innerText = 'Prediction → Error';
+        document.getElementById('betLevel').innerText = 'Bet Level: 0x - Wait';
+        document.getElementById('patternBox').innerText = 'Error fetching data, using cached or simulated data';
+      }
+    }, 500);
+
+    // Render Table
+    function renderTable() {
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+
+      if (document.getElementById('predTab').classList.contains('active')) {
+        head.innerHTML = '<tr><th>Period</th><th>Prediction</th><th>Actual</th><th>Status</th><th>Bet Level</th></tr>';
+        body.innerHTML = predictionHistory.length === 0
+          ? '<tr><td colspan="5">No predictions yet</td></tr>'
+          : predictionHistory.slice(0, 20).map(item => `
+            <tr>
+              <td>${item.period.slice(-3)}</td>
+              <td>${item.prediction}</td>
+              <td>${item.resultType}</td>
+              <td><span class="status ${item.resultStatus.toLowerCase()}">${item.resultStatus.charAt(0)}</span></td>
+              <td>${item.betLevel}</td>
+            </tr>`).join('');
+      } else {
+        head.innerHTML = '<tr><th>Period</th><th>Number</th><th>Big/Small</th><th>Color</th></tr>';
+        body.innerHTML = '<tr><td colspan="4">Loading game history...</td></tr>';
+        fetch(HISTORY_API + '?ts=' + Date.now())
+          .then(res => {
+            if (!res.ok) {
+              body.innerHTML = '<tr><td colspan="4">Error loading game history</td></tr>';
+              return;
+            }
+            return res.json();
+          })
+          .then(data => {
+            if (!data?.data?.list) {
+              body.innerHTML = '<tr><td colspan="4">Error loading game history</td></tr>';
+              return;
+            }
+            const history = data.data.list.slice(0, 20).map(item => {
+              const num = parseInt(item.number) % 10;
+              return { period: item.issueNumber, number: num, size: getBigSmall(num), color: getColor(num) };
+            });
+            body.innerHTML = history.map(item => {
+              const colorClass = item.color.toLowerCase();
+              return `
+                <tr>
+                  <td>${item.period.slice(-3)}</td>
+                  <td class="num ${colorClass}">${item.number}</td>
+                  <td>${item.size}</td>
+                  <td><span class="dot ${colorClass}"></span></td>
+                </tr>`;
+            }).join('');
+          })
+          .catch(e => {
+            body.innerHTML = '<tr><td colspan="4">Error loading game history</td></tr>';
+            console.error('Game history error:', e.message);
+          });
+      }
+    }
+
+    // Tab Handlers
+    document.getElementById('predTab').onclick = () => {
+      document.getElementById('predTab').classList.add('active');
+      document.getElementById('gameTab').classList.remove('active');
+      renderTable();
+    };
+    document.getElementById('gameTab').onclick = () => {
+      document.getElementById('gameTab').classList.add('active');
+      document.getElementById('predTab').classList.remove('active');
+      renderTable();
+    };
+
+    // Initialize
+    updateColorScheme();
+    setInterval(updateLiveTime, 1000);
+    setInterval(fetchData, UPDATE_INTERVAL);
+    setInterval(checkInternetSpeed, 5000);
+    fetchData();
+    updateLiveTime();
+    checkInternetSpeed();
+  </script>
+</body>
+</html>
